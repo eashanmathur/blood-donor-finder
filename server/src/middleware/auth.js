@@ -42,11 +42,4 @@ function requireApprovedHospital(req, res, next) {
   next();
 }
 
-function requireApprovedHospital(req, res, next) {
-  if (req.user.role !== "hospital" || req.user.hospitalStatus !== "approved") {
-    throw new AppError("Only approved hospitals can do this", 403);
-  }
-  next();
-}
-
 module.exports = { protect, requireRole, requireApprovedHospital };
