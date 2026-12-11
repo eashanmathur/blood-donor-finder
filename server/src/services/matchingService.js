@@ -56,9 +56,16 @@ function findMatchingDonors(request, now = new Date()) {
   });
 }
 
+function getRecipientGroupsFor(donorGroup) {
+  return Object.keys(COMPATIBLE_DONORS).filter((recipient) =>
+    COMPATIBLE_DONORS[recipient].includes(donorGroup)
+  );
+}
+
 module.exports = {
   COMPATIBLE_DONORS,
   getCompatibleDonorGroups,
+  getRecipientGroupsFor,
   getNextEligibleDate,
   isEligibleToDonate,
   buildEligibilityFilter,

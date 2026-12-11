@@ -4,6 +4,9 @@ const { notFound, errorHandler } = require("./middleware/errorHandler");
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const donorRoutes = require("./routes/donorRoutes");
+const requestRoutes = require("./routes/requestRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
@@ -19,6 +22,9 @@ app.get("/api/health", (req, res) => {
   });
 });
 app.use("/api/auth", authRoutes);
+app.use("/api/donors", donorRoutes);
+app.use("/api/requests", requestRoutes);
+app.use("/api/admin", adminRoutes);
 app.use(notFound);
 app.use(errorHandler);
 module.exports = app;

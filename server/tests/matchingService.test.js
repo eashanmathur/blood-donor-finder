@@ -324,3 +324,18 @@ describe("buildEligibilityFilter", () => {
     expect(isEligibleToDonate({ sex: "male", lastDonationDate: justAfter }, NOW)).toBe(false);
   });
 });
+const { getRecipientGroupsFor } = require("../src/services/matchingService");
+
+describe("getRecipientGroupsFor", () => {
+  test("O- can give to all 8 groups", () => {
+    expect(getRecipientGroupsFor("O-").sort()).toEqual(
+      ["A+", "A-", "AB+", "AB-", "B+", "B-", "O+", "O-"].sort()
+    );
+  });
+  test("AB+ can give only to AB+", () => {
+    expect(getRecipientGroupsFor("AB+")).toEqual(["AB+"]);
+  });
+  test("A- can give to A-, A+, AB- and AB+", () => {
+    expect(getRecipientGroupsFor("A-").sort()).toEqual(["A+", "A-", "AB+", "AB-"].sort());
+  });
+});
