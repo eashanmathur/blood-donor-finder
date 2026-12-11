@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
 const { USER_ROLES, HOSPITAL_STATUSES, CITIES } = require("../config/constants");
 
 const userSchema = new mongoose.Schema(
@@ -30,7 +31,7 @@ const userSchema = new mongoose.Schema(
       required: [true, "Phone number is required"],
       match: [/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number"],
     },
-     city: {
+    city: {
       type: String,
       required: [true, "City is required"],
       trim: true,
@@ -81,3 +82,24 @@ userSchema.index(
 );
 
 userSchema.index({ role: 1, hospitalStatus: 1 });
+
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) {
+    return;
+  }
+  this.password = await bcrypt.hash(this.password, 10);
+});
+
+userSchema.methods.comparePassword = function (candidatePassword) {
+  return bcrypt.compare(candidatePassword, this.password);
+};
+
+userSchema.set("toJSON", {
+  transform: (doc, ret) => {
+    delete ret.password;
+    delete ret.__v;
+    return ret;
+  },
+});
+
+module.exports = mongoose.model("User", userSchema);

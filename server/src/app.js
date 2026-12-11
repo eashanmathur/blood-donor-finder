@@ -1,3 +1,4 @@
+const { notFound, errorHandler } = require("./middleware/errorHandler");
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
@@ -14,5 +15,6 @@ app.get("/api/health", (req, res) => {
     database: dbConnected ? "connected" : "disconnected",
   });
 });
-
+app.use(notFound);
+app.use(errorHandler);
 module.exports = app;
