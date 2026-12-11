@@ -51,4 +51,5 @@ module.exports = {
   DONATION_GAP_DAYS,
   URGENCY_LEVELS,
   REQUEST_STATUSES,
+  CITIES,
 };

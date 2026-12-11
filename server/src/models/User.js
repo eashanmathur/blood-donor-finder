@@ -78,7 +78,7 @@ userSchema.pre("validate", function () {
 
 userSchema.index(
   { registrationNumber: 1 },
-  { unique: true, partialFilterExpression: { role: "hospital" } }
+  { unique: true, partialFilterExpression: { role: "hospital", hospitalStatus: "approved" } }
 );
 
 userSchema.index({ role: 1, hospitalStatus: 1 });
