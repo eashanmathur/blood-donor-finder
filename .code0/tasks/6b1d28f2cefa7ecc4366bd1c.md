@@ -8,7 +8,7 @@ Repositories: eashanmathur/blood-donor-finder
 - [x] Add DonorProfile page
 - [x] Add Feed page
 - [x] Add NewRequest page
-- [ ] Add MyRequests page
+- [x] Add MyRequests page
 - [ ] Add RequestDetail page
 - [ ] Add HospitalQueue page
 - [ ] Add AdminHospitals page
