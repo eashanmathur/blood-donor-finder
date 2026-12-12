@@ -1,7 +1,7 @@
 {
-  "name": "server",
+  "name": "blood-donor-finder-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express and MongoDB API for Blood Donor Finder",
   "main": "index.js",
   "directories": {
     "test": "tests"

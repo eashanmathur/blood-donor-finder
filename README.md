@@ -220,7 +220,7 @@ cd server
 npm test
 ```
 
-80 tests run in about 8 seconds.
+80 tests run in about 8 seconds. The first run also downloads a MongoDB binary (around 100 MB) for the in-memory test database, so it takes longer once.
 
 - 64 unit tests in `tests/matchingService.test.js` cover the compatibility table for all eight groups (including the one-way rules), unknown groups, the 90 and 120 day gaps, the exact boundary day, and the MongoDB eligibility filter. Every test passes a fixed date, so results never depend on the day you run them.
 - 16 integration tests in `tests/workflow.test.js` send real HTTP requests to the Express app with Supertest. They run against a temporary in-memory MongoDB, so they never touch Atlas. They cover the whole request lifecycle, permissions (401 and 403 cases, a pending hospital trying to verify, a signup trying to set `"role": "admin"`), matching through the API, and validation errors.
