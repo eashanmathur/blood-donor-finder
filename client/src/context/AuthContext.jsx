@@ -5,12 +5,10 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem("token")));
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      setLoading(false);
+    if (!localStorage.getItem("token")) {
       return;
     }
     api
@@ -46,6 +44,8 @@ export function AuthProvider({ children }) {
   );
 }
 
+// Keeping the hook next to its provider is a common pattern; this rule only affects hot reload in development.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   return useContext(AuthContext);
 }
