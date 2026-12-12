@@ -10,7 +10,7 @@ Repositories: eashanmathur/blood-donor-finder
 - [x] Add NewRequest page
 - [x] Add MyRequests page
 - [x] Add RequestDetail page
-- [ ] Add HospitalQueue page
+- [x] Add HospitalQueue page
 - [ ] Add AdminHospitals page
 - [ ] Register routes in App.jsx
 
