@@ -5,7 +5,7 @@ Repositories: eashanmathur/blood-donor-finder
 
 ## Tasks
 
-- [ ] Add DonorProfile page
+- [x] Add DonorProfile page
 - [ ] Add Feed page
 - [ ] Add NewRequest page
 - [ ] Add MyRequests page
